@@ -72,7 +72,7 @@ function Photo({
           justifyContent: "center",
         }}>
           {src ? (
-            <img src={src} alt={label} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={src} alt={label} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%" }} />
           ) : (
             <span style={{ fontSize: 12, color: "#aaa" }}>{label}</span>
           )}
@@ -90,7 +90,7 @@ function Photo({
       transform: `rotate(${rotate}deg)`,
     }}>
       {src ? (
-        <img src={src} alt={label} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <img src={src} alt={label} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%" }} />
       ) : (
         <span style={{ fontSize: 12, color: "#aaa" }}>{label}</span>
       )}
@@ -156,128 +156,80 @@ function WorkCard({ title, subtitle, symbol, topColor, rotate = 0 }: {
 /* 📄 Resume — put the PDF directly in /public/ */
 const RESUME_PATH = "/ShahAashika_resume.pdf";
 
-/* 📸 Year 2 small scrapbook photos (add or remove lines freely) */
-const YEAR2_PHOTOS: { src: string; caption: string; rotate: number }[] = [
-  { src: "", caption: "Friday sessions", rotate: -3 },
-  { src: "", caption: "BOLD Retreat",    rotate:  2 },
-  { src: "", caption: "Learning Assistant", rotate: -1.5 },
-  { src: "", caption: "Fall 2026",       rotate:  3 },
+/* 📸 Year 2 photos — same style as Year 1 (add/remove lines freely)
+      rotate = small tilt in degrees */
+const YEAR2_PHOTOS: { src: string; rotate: number }[] = [
+  { src: "", rotate: -1.5 },
+  { src: "", rotate:  1.2 },
+  { src: "", rotate: -1.0 },
 ];
 
-/* 💬 Optional: what you learned from your alumna mentor.
-      Leave "" and the line won't show on the page. */
-const MENTOR_LESSON = "";
+/* 🙏 Thank-you section — photo on the left, your note beside it.
+      Change src for the photo, note for the words beside it.
+      To add a person, copy one { ... } block and change it. */
+const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 
-/* 🙏 Thank-you photos — same layout as before, just edit src.
-      To add a person, copy one { ... } line and change it. */
-const MENTORS: { name: string; src: string; rotate: number; accent: string }[] = [
-  { name: "Prof. Te-Wen Lo",  src: "/images/bold/te-wen.jpg", rotate: -2, accent: "#D4A8B8" },
-  { name: "Elizabeth Reilly", src: "",                        rotate:  2, accent: "#A8C4D4" },
+const MENTORS: { name: string; role: string; src: string; rotate: number; accent: string; note: string }[] = [
+  {
+    name: "Prof. Te-Wen Lo",
+    role: "My IC Sponsor",
+    src: "/images/bold/te-wen.jpg",
+    rotate: -2,
+    accent: "#D4A8B8",
+    note: "Te-Wen is truly one of the most incredible people I know. She has helped me in so many ways, from helping me sort through my thoughts to calming me down when I overthink, to being there whenever I need advice.",
+  },
+  {
+    name: "Elizabeth Reilly",
+    role: "",
+    src: "",
+    rotate: 2,
+    accent: "#A8C4D4",
+    note: LOREM,
+  },
 ];
 
-const THANKFUL: { name: string; src: string; rotate: number; accent: string }[] = [
-  { name: "Mish Lenhart", src: "", rotate: -1.5, accent: "#C4D4A8" },
+const THANKFUL: { name: string; role: string; src: string; rotate: number; accent: string; note: string }[] = [
+  { name: "Mish Lenhart", role: "", src: "", rotate: -1.5, accent: "#C4D4A8", note: LOREM },
 ];
 
-/* ── SMALL POLAROID (Year 2 photos) ─────────────────────── */
-function MiniPolaroid({ src, caption, rotate }: { src: string; caption: string; rotate: number }) {
-  return (
-    <motion.div
-      whileHover={{ rotate: 0, scale: 1.06, y: -4 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18 }}
-      style={{
-        transform: `rotate(${rotate}deg)`,
-        background: "#fff",
-        padding: "7px 7px 26px 7px",
-        boxShadow: "2px 4px 12px rgba(0,0,0,0.13)",
-        width: 132,
-        position: "relative",
-      }}
-    >
-      {/* little washi tape */}
-      <div aria-hidden style={{
-        position: "absolute", top: -8, left: "50%",
-        width: 46, height: 14, marginLeft: -23,
-        background: "rgba(196,184,224,0.65)",
-        transform: `rotate(${-rotate * 1.5}deg)`,
-      }} />
-      <div style={{
-        width: "100%", height: 118,
-        background: "rgba(196,184,216,0.18)",
-        overflow: "hidden",
-        display: "flex", alignItems: "center", justifyContent: "center",
-      }}>
-        {src ? (
-          <img src={src} alt={caption} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        ) : (
-          <span style={{ fontSize: "1rem", color: "rgba(26,26,42,0.2)" }}>+</span>
-        )}
-      </div>
-      <p style={{
-        position: "absolute", bottom: 5, left: 0, right: 0,
-        textAlign: "center",
-        fontFamily: "var(--font-cormorant), Georgia, serif",
-        fontStyle: "italic", fontSize: "0.82rem", color: "#6B5A80",
-      }}>
-        {caption}
-      </p>
-    </motion.div>
-  );
-}
-
-/* ── REFLECTION NOTE CARD (Year 2) ──────────────────────── */
-function NoteCard({ label, title, children, color = "#A87EC8", rotate = 0 }: {
-  label: string; title: string; children: React.ReactNode; color?: string; rotate?: number;
+/* ── ACKNOWLEDGEMENT PERSON: photo + note beside it ─────── */
+function ThanksPerson({ name, role, src, rotate, accent, note }: {
+  name: string; role: string; src: string; rotate: number; accent: string; note: string;
 }) {
   return (
-    <div style={{
-      background: "#fff",
-      borderRadius: 12,
-      borderTop: `4px solid ${color}`,
-      padding: "1.5rem 1.5rem 1.4rem",
-      boxShadow: "0 4px 18px rgba(0,0,0,0.07)",
-      transform: `rotate(${rotate}deg)`,
-      height: "100%",
+    <div className="thanks-person" style={{
+      display: "flex", alignItems: "center", gap: "1.8rem",
+      maxWidth: 560, width: "100%", textAlign: "left",
     }}>
-      <p style={{
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
-        fontSize: "0.56rem", letterSpacing: "0.32em",
-        textTransform: "uppercase", color, marginBottom: "0.5rem",
-      }}>
-        {label}
-      </p>
-      <h3 style={{
-        fontFamily: "var(--font-cormorant), Georgia, serif",
-        fontSize: "1.35rem", fontWeight: 400, color: "#1A1A2A",
-        lineHeight: 1.2, marginBottom: "0.7rem",
-      }}>
-        {title}
-      </h3>
-      <div style={{
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
-        fontSize: "0.88rem", lineHeight: 1.75,
-        color: "rgba(26,26,42,0.72)",
-      }}>
-        {children}
+      <div style={{ flexShrink: 0 }}>
+        <Photo label={name} w={160} h={200} rotate={rotate} accent={accent} src={src} isPolaroid />
       </div>
-    </div>
-  );
-}
-
-/* ── ACKNOWLEDGEMENT PERSON (same look as before) ───────── */
-function ThanksPerson({ name, src, rotate, accent }: {
-  name: string; src: string; rotate: number; accent: string;
-}) {
-  return (
-    <div style={{ textAlign: "center" }}>
-      <Photo label={name} w={160} h={200} rotate={rotate} accent={accent} src={src} isPolaroid />
-      <p style={{
-        fontFamily: "var(--font-cormorant), Georgia, serif",
-        fontStyle: "italic", fontSize: "1.05rem",
-        color: "#1A1A2A", marginTop: "0.6rem",
-      }}>
-        {name}
-      </p>
+      <div>
+        <p style={{
+          fontFamily: "var(--font-cormorant), Georgia, serif",
+          fontStyle: "italic", fontSize: "1.25rem",
+          color: "#1A1A2A", marginBottom: role ? "0.2rem" : "0.6rem",
+        }}>
+          {name}
+        </p>
+        {role && (
+          <p style={{
+            fontFamily: "var(--font-inter), system-ui, sans-serif",
+            fontSize: "0.58rem", letterSpacing: "0.28em",
+            textTransform: "uppercase", color: "#A87EC8",
+            marginBottom: "0.6rem",
+          }}>
+            {role}
+          </p>
+        )}
+        <p style={{
+          fontFamily: "var(--font-inter), system-ui, sans-serif",
+          fontSize: "0.88rem", lineHeight: 1.75,
+          color: "rgba(26,26,42,0.72)",
+        }}>
+          {note}
+        </p>
+      </div>
     </div>
   );
 }
@@ -354,14 +306,12 @@ export default function BoldPage() {
         </FadeUp>
       </section>
 
-      {/* ── 3a. YEAR 2 REFLECTION ─────────────────────── */}
+      {/* ── 3a. YEAR 2 REFLECTION (same layout as Year 1) ── */}
       <section style={{
-        padding: "5rem 2rem 4rem", background: "#F7F3FA",
+        padding: "5rem 2rem 2rem", background: "#F7F3FA",
         position: "relative", overflow: "hidden",
       }}>
-        <Blob top="-50px" right="-70px" size={300} />
-        <Blob bottom="-80px" left="-90px" size={240} />
-
+        <Blob top="-40px" right="-60px" size={300} />
         <div className="max-w-[1060px] mx-auto" style={{ position: "relative", zIndex: 1 }}>
           <FadeUp>
             <p style={{
@@ -370,124 +320,169 @@ export default function BoldPage() {
               textTransform: "uppercase", color: "#A87EC8",
               marginBottom: "0.75rem",
             }}>
-              Year 2 Reflection · Fall 2026
-            </p>
-            <h2 style={{
-              fontFamily: "var(--font-cormorant), Georgia, serif",
-              fontSize: "clamp(1.7rem, 3vw, 2.6rem)", fontWeight: 300,
-              color: "#1A1A2A", lineHeight: 1.05,
-              letterSpacing: "-0.02em", marginBottom: "1.2rem",
-            }}>
-              A busy last semester,<br />and the people who kept me grounded.
-            </h2>
-            <p style={{
-              fontFamily: "var(--font-inter), system-ui, sans-serif",
-              fontSize: "0.93rem", lineHeight: 1.82,
-              color: "rgba(26,26,42,0.72)", maxWidth: 640, marginBottom: "2.6rem",
-            }}>
-              This semester was full — job applications, a new role on campus, and figuring out
-              what comes after graduation. BOLD became the steady part of my week, the place where
-              I could slow down, learn something useful, and come back to myself.
+              Year 2 Reflection
             </p>
           </FadeUp>
-
-          {/* Small scrapbook photo strip */}
-          <FadeUp delay={0.05}>
-            <div style={{
-              display: "flex", flexWrap: "wrap", justifyContent: "center",
-              gap: "1.6rem", marginBottom: "3rem",
-            }}>
-              {YEAR2_PHOTOS.map((p, i) => (
-                <MiniPolaroid key={i} src={p.src} caption={p.caption} rotate={p.rotate} />
-              ))}
-            </div>
-          </FadeUp>
-
-          {/* Reflection cards */}
-          <div className="year2-grid" style={{
-            display: "grid", gridTemplateColumns: "1fr 1fr",
-            gap: "1.6rem",
+          <div className="reflection-grid" style={{
+            display: "grid", gridTemplateColumns: "1.5fr 1fr",
+            gap: "3rem", alignItems: "start", marginTop: "0.5rem",
           }}>
+            {/* LEFT — text */}
             <FadeUp>
-              <NoteCard label="Friday Session" title="Interview tips from the Career Center" color="#A87EC8" rotate={-0.4}>
-                Earlier in the semester, the Career Center walked us through interview tips. I was
-                applying for jobs at the same time, so I got to use what I learned almost right away.
-                Going into my interviews, I felt more prepared and a lot more confident talking
-                about myself and my experience.
-              </NoteCard>
-            </FadeUp>
-
-            <FadeUp delay={0.06}>
-              <NoteCard label="Friday Session" title="Protecting your peace" color="#D4A8B8" rotate={0.4}>
-                Marsha Dawson and Rebecca Coogan Carroll&apos;s session came at the right time. In my
-                last semester, I was overthinking a lot and trying to juggle everything at once. It
-                helped me step back, figure out what actually mattered, and prioritize without
-                losing my peace along the way.
-              </NoteCard>
-            </FadeUp>
-
-            <FadeUp delay={0.1}>
-              <NoteCard label="BOLD Retreat" title="Women in unconventional fields" color="#A8C4D4" rotate={0.3}>
+              <h2 style={{
+                fontFamily: "var(--font-cormorant), Georgia, serif",
+                fontSize: "clamp(1.7rem, 3vw, 2.6rem)", fontWeight: 300,
+                color: "#1A1A2A", lineHeight: 1.05,
+                letterSpacing: "-0.02em", marginBottom: "1.6rem",
+              }}>
+                A busy last semester,<br />and learning to stay grounded.
+              </h2>
+              <p style={{
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontSize: "0.93rem", lineHeight: 1.82,
+                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+              }}>
+                This semester was full — job applications, a new role on campus, and figuring out
+                what comes after graduation. BOLD became the steady part of my week, the place where
+                I could slow down, learn something useful, and come back to myself.
+              </p>
+              <h3 style={{
+                fontFamily: "var(--font-cormorant), Georgia, serif",
+                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
+                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
+              }}>
+                Friday sessions
+              </h3>
+              <p style={{
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontSize: "0.93rem", lineHeight: 1.82,
+                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+              }}>
+                Two sessions stood out to me. Earlier in the semester, the Career Center walked us
+                through interview tips. I was applying for jobs at the same time, so I got to use
+                what I learned almost right away, and I went into my interviews feeling a lot more
+                confident.
+              </p>
+              <p style={{
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontSize: "0.93rem", lineHeight: 1.82,
+                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+              }}>
+                Marsha Dawson and Rebecca Coogan Carroll&apos;s session on protecting your peace
+                while pursuing your goals came at just the right time. In my last semester, I was
+                overthinking a lot and trying to juggle everything at once. It helped me step back,
+                figure out what actually mattered, and prioritize without losing my peace.
+              </p>
+              <h3 style={{
+                fontFamily: "var(--font-cormorant), Georgia, serif",
+                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
+                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
+              }}>
+                BOLD Retreat
+              </h3>
+              <p style={{
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontSize: "0.93rem", lineHeight: 1.82,
+                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+              }}>
                 What stayed with me from the retreat was hearing about women working in fields that
                 aren&apos;t traditionally seen as theirs, and how much they have contributed. It
                 reminded me that leadership often means showing up in spaces where you don&apos;t
                 see many people like you, and doing the work anyway.
-              </NoteCard>
-            </FadeUp>
-
-            <FadeUp delay={0.14}>
-              <NoteCard label="Campus Involvement" title="Lab Learning Assistant" color="#C4D4A8" rotate={-0.3}>
+              </p>
+              <h3 style={{
+                fontFamily: "var(--font-cormorant), Georgia, serif",
+                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
+                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
+              }}>
+                On campus
+              </h3>
+              <p style={{
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontSize: "0.93rem", lineHeight: 1.82,
+                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+              }}>
                 This semester I joined a lab as a Learning Assistant. Supporting other students
                 through their lab work has been a different kind of leadership for me, one that is
                 less about having the answers and more about helping someone else find them.
-              </NoteCard>
-            </FadeUp>
-
-            <FadeUp delay={0.18}>
-              <NoteCard label="Career Development" title="It all added up" color="#A87EC8" rotate={0.3}>
+              </p>
+              <h3 style={{
+                fontFamily: "var(--font-cormorant), Georgia, serif",
+                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
+                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
+              }}>
+                Career development
+              </h3>
+              <p style={{
+                fontFamily: "var(--font-inter), system-ui, sans-serif",
+                fontSize: "0.93rem", lineHeight: 1.82,
+                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+              }}>
                 Looking back, it wasn&apos;t one single moment. All of the Friday meetings together
                 built my confidence in myself and, honestly, helped me keep my sanity during a very
                 busy semester.
-              </NoteCard>
-            </FadeUp>
-
-            <FadeUp delay={0.22}>
-              <NoteCard label="My Sponsor" title="Prof. Te-Wen Lo" color="#D4A8B8" rotate={-0.4}>
-                Te-Wen is truly one of the most incredible people I know. She has helped me in so
-                many ways, from helping me sort through my thoughts to calming me down when I
-                overthink, to being there whenever I need advice.
-                {MENTOR_LESSON && (
-                  <span style={{ display: "block", marginTop: "0.8rem" }}>
-                    <strong style={{ fontWeight: 500, color: "#1A1A2A" }}>From my alumna mentor: </strong>
-                    {MENTOR_LESSON}
-                  </span>
-                )}
-              </NoteCard>
-            </FadeUp>
-          </div>
-
-          {/* Resume button */}
-          <FadeUp delay={0.1}>
-            <div style={{ textAlign: "center", marginTop: "3rem" }}>
-              <motion.a
+              </p>
+              <a
                 href={RESUME_PATH}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -3, boxShadow: "0 8px 22px rgba(168,126,200,0.35)" }}
                 style={{
-                  display: "inline-block",
-                  fontFamily: "var(--font-inter), system-ui, sans-serif",
-                  fontSize: "0.7rem", letterSpacing: "0.28em",
-                  textTransform: "uppercase", textDecoration: "none",
-                  color: "#fff", background: "#A87EC8",
-                  padding: "0.95rem 2rem", borderRadius: 999,
-                  boxShadow: "0 4px 14px rgba(168,126,200,0.25)",
+                  fontFamily: "var(--font-cormorant), Georgia, serif",
+                  fontStyle: "italic", fontSize: "1.2rem",
+                  color: "#A87EC8", textDecoration: "underline",
+                  textUnderlineOffset: "4px",
                 }}
               >
-                View My Resume →
-              </motion.a>
-            </div>
-          </FadeUp>
+                View my resume →
+              </a>
+            </FadeUp>
+
+            {/* RIGHT — photos (edit YEAR2_PHOTOS at the top) */}
+            <FadeUp delay={0.1}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
+                {YEAR2_PHOTOS.map((p, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-5%" }}
+                    transition={{
+                      duration: 0.7,
+                      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+                      delay: (i % 3) * 0.08,
+                    }}
+                    style={{
+                      transform: `rotate(${p.rotate}deg) translateX(${i % 2 === 0 ? 4 : -4}px)`,
+                      borderRadius: 10,
+                      overflow: "hidden",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {p.src ? (
+                      <img
+                        src={p.src}
+                        alt={`Year 2 photo ${i + 1}`}
+                        style={{ display: "block", width: "100%", height: 240, objectFit: "cover", objectPosition: "center 30%", borderRadius: 10 }}
+                      />
+                    ) : (
+                      <div style={{
+                        height: 160,
+                        border: "1px dashed rgba(26,26,42,0.15)",
+                        borderRadius: 10,
+                        background: "rgba(196,184,216,0.08)",
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                      }}>
+                        <span style={{
+                          fontFamily: "var(--font-inter), system-ui, sans-serif",
+                          fontSize: "0.9rem", color: "rgba(26,26,42,0.18)",
+                        }}>+</span>
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </FadeUp>
+          </div>
         </div>
       </section>
 
@@ -594,7 +589,7 @@ export default function BoldPage() {
                       <img
                         src={p.src}
                         alt={`Reflection photo ${i + 1}`}
-                        style={{ display: "block", width: "100%", height: "auto", borderRadius: 10 }}
+                        style={{ display: "block", width: "100%", height: 240, objectFit: "cover", objectPosition: "center 30%", borderRadius: 10 }}
                       />
                     ) : (
                       <div style={{
@@ -658,10 +653,10 @@ export default function BoldPage() {
               Mentor &amp; Sponsor
             </p>
             <div style={{
-              display: "flex", justifyContent: "center",
-              gap: "3rem", flexWrap: "wrap", marginBottom: "1rem",
+              display: "flex", flexDirection: "column", alignItems: "center",
+              gap: "2.5rem", marginBottom: "1rem",
             }}>
-              {/* Edit names/photos in MENTORS at the top */}
+              {/* Edit names/photos/notes in MENTORS at the top */}
               {MENTORS.map((p) => <ThanksPerson key={p.name} {...p} />)}
             </div>
           </FadeUp>
@@ -686,9 +681,8 @@ export default function BoldPage() {
               Also very thankful to
             </p>
             <div style={{
-              display: "flex", justifyContent: "center",
-              gap: "3rem", flexWrap: "wrap",
-              alignItems: "flex-end", marginBottom: "2rem",
+              display: "flex", flexDirection: "column", alignItems: "center",
+              gap: "2.5rem", marginBottom: "2rem",
             }}>
               {/* Edit names/photos in THANKFUL at the top */}
               {THANKFUL.map((p) => <ThanksPerson key={p.name} {...p} />)}
@@ -746,6 +740,10 @@ export default function BoldPage() {
           .reflection-grid,
           .year2-grid {
             grid-template-columns: 1fr !important;
+          }
+          .thanks-person {
+            flex-direction: column !important;
+            text-align: center !important;
           }
         }
       `}</style>
