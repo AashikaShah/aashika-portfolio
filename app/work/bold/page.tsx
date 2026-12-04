@@ -159,7 +159,7 @@ const TEXT_BODY = "#1A1A2A"; // paragraphs & notes (near-black)
 const TEXT_SOFT = "#3A3A4A"; // small labels, closing line & footer (dark gray)
 
 /* 📄 Resume — put the PDF directly in /public/ */
-const RESUME_PATH = "/Shah_Aashika_Resume.pdf";
+const RESUME_PATH = "/public/Shah_Aashika_Resume.pdf";
 
 /* 📸 Year 2 — each block = text + its photo, sides alternate automatically:
      1st block: text ── photo
