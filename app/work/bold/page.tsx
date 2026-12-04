@@ -1,4 +1,5 @@
 "use client";
+
 import { motion } from "framer-motion";
 import React from "react";
 
@@ -22,15 +23,15 @@ function Blob({ top, left, right, bottom, size = 320 }: {
 }) {
   return (
     <div aria-hidden style={{
-      position:     "absolute",
+      position: "absolute",
       top, left, right, bottom,
-      width:         size,
-      height:        size,
-      borderRadius:  "62% 38% 55% 45% / 48% 60% 40% 52%",
-      background:    "rgba(190,180,210,0.30)",
+      width: size,
+      height: size,
+      borderRadius: "62% 38% 55% 45% / 48% 60% 40% 52%",
+      background: "rgba(190,180,210,0.30)",
       pointerEvents: "none",
-      zIndex:         0,
-      filter:        "blur(2px)",
+      zIndex: 0,
+      filter: "blur(2px)",
     }} />
   );
 }
@@ -145,51 +146,129 @@ function WorkCard({ title, subtitle, symbol, topColor, rotate = 0 }: {
 }
 
 /* ══════════════════════════════════════════════════════════
-   ✏️  EASY EDIT ZONE — everything you'll usually change is here
+   ✏️ EASY EDIT ZONE — everything you'll usually change is here
    ══════════════════════════════════════════════════════════
    HOW TO ADD A PHOTO (works for every list below):
-   1. Drop the image into  /public/images/bold/
-   2. Type its path in src, e.g.  src: "/images/bold/retreat.jpg"
+   1. Drop the image into /public/images/bold/
+   2. Type its path in src, e.g. src: "/images/bold/retreat.jpg"
    3. Leave src as "" to show an empty placeholder frame
    ══════════════════════════════════════════════════════════ */
+
+/* 🎨 Text colors — change these two to make all body text darker/lighter */
+const TEXT_BODY = "#1A1A2A"; // paragraphs & notes (near-black)
+const TEXT_SOFT = "#3A3A4A"; // small labels, closing line & footer (dark gray)
 
 /* 📄 Resume — put the PDF directly in /public/ */
 const RESUME_PATH = "/ShahAashika_resume.pdf";
 
-/* 📸 Year 2 photos — same style as Year 1 (add/remove lines freely)
-      rotate = small tilt in degrees */
-const YEAR2_PHOTOS: { src: string; rotate: number }[] = [
-  { src: "", rotate: -1.5 },
-  { src: "", rotate:  1.2 },
-  { src: "", rotate: -1.0 },
+/* 📸 Year 2 — each block = text + its photo, sides alternate automatically:
+     1st block: text ── photo
+     2nd block: photo ── text
+     3rd block: text ── photo ...
+   heading → small purple title above the text ("" = no title)
+   text    → list of paragraphs (each "..." is one paragraph)
+   src     → photo path ("" = no photo, text goes full width)
+   rotate  → small tilt in degrees
+   To reorder, move a whole { ... } block up or down. */
+const YEAR2_BLOCKS: { heading: string; text: string[]; src: string; rotate: number }[] = [
+  {
+    heading: "",
+    text: [
+      "This semester was full of job applications, a new role on campus, and figuring out what comes after graduation. BOLD became the steady part of my week and the place where I could slow down, learn something useful, and come back to myself.",
+    ],
+    src: "/images/bold/fullcohort.jpeg",
+    rotate: -1.5,
+  },
+  {
+    heading: "Friday sessions",
+    text: [
+      "Three Friday sessions really stood out to me. Earlier in the semester, the Career Center walked us through interview tips. I was applying for jobs at the same time, so I got to use what I learned almost right away, and I went into my interviews feeling a lot more confident.",
+    ],
+    src: "/images/bold/Prodev.png",
+    rotate: 1.2,
+  },
+  {
+    heading: "",
+    text: [
+      "Marsha Dawson and Rebecca Coogan Carroll's session on protecting your peace while pursuing your goals came at just the right time. In my last semester, I was overthinking a lot and trying to juggle everything at once. It helped me step back, figure out what actually mattered, and prioritize without losing my peace.",
+    ],
+    src: "/images/bold/talk.png",
+    rotate: -1.0,
+  },
+  {
+    heading: "",
+    text: [
+      "I also got to meet an alum who works for Corning Inc. It was great to learn from someone connected to a company that is so significant in my field and that makes many of the instruments we use in our biology lab every day.",
+    ],
+    src: "/images/bold/CorningGlass.png",
+    rotate: 1.2,
+  },
+  {
+    heading: "BOLD Retreat",
+    text: [
+      "What stayed with me from the retreat was hearing about women working in fields that aren't traditionally seen as theirs, and how much they have contributed. It reminded me that leadership often means showing up in spaces where you don't see many people like you, and doing the work anyway.",
+      "I also loved watching live glassmaking demonstrations. Glassmaking takes so much precision and patience, and it was inspiring to see the artists turn molten glass into beautiful pieces of art.",
+    ],
+    src: "/images/bold/art.jpg",
+    rotate: -1.2,
+  },
+  {
+    heading: "On campus",
+    text: [
+      "This semester, I joined a lab as a Learning Assistant. Supporting other students through their lab work has been a different kind of leadership for me, one that is less about having the answers and more about helping someone else find them.",
+    ],
+    src: "",
+    rotate: 0,
+  },
+  {
+    heading: "Career development",
+    text: [
+      "All of the Friday meetings together built my confidence in myself and, honestly, helped me keep my sanity during a very busy semester.",
+    ],
+    src: "",
+    rotate: 0,
+  },
 ];
 
-/* 🙏 Thank-you section — photo on the left, your note beside it.
-      Change src for the photo, note for the words beside it.
-      To add a person, copy one { ... } block and change it. */
-const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+/* 🔳 QR code — shown at the very end of the page.
+   Put the image in /public/images/bold/ and paste its path in src.
+   Leave src as "" to show a placeholder box. */
+const QR_CODE = {
+  src: "/images/bold/myqr.png",            // e.g. "/images/bold/qr.png"
+  caption: "Scan to visit my portfolio",   // text under the QR code
+};
 
+/* 🙏 Thank-you section — photo on the left, your note beside it.
+   Change src for the photo, note for the words beside it.
+   To add a person, copy one { ... } block and change it. */
 const MENTORS: { name: string; role: string; src: string; rotate: number; accent: string; note: string }[] = [
   {
     name: "Prof. Te-Wen Lo",
-    role: "My IC Sponsor",
+    role: "My IC BOLD Sponsor",
     src: "/images/bold/te-wen.jpg",
     rotate: -2,
     accent: "#D4A8B8",
-    note: "Te-Wen is truly one of the most incredible people I know. She has helped me in so many ways, from helping me sort through my thoughts to calming me down when I overthink, to being there whenever I need advice.",
+    note: "Prof. Te-Wen Lo is truly one of the most incredible human beings I know. She has helped me in so many ways, from helping me sort through my thoughts and calming me down when I overthink to being there whenever I need advice. She has supported me consistently throughout my job application process, and I really love how she cares for her students and always puts their well-being first. I appreciate her so much, and whatever little success I have in life, I will owe a great deal of it to her.",
   },
   {
     name: "Elizabeth Reilly",
-    role: "",
-    src: "",
+    role: "My BOLD Mentor",
+    src: "/images/bold/elizabeth.png",
     rotate: 2,
     accent: "#A8C4D4",
-    note: LOREM,
+    note: "Elizabeth Reilly has been a greatmentor to me. She has generously given her time and guidance to help me navigate the challenges of job applications and interviews.",
   },
 ];
 
 const THANKFUL: { name: string; role: string; src: string; rotate: number; accent: string; note: string }[] = [
-  { name: "Mish Lenhart", role: "", src: "", rotate: -1.5, accent: "#C4D4A8", note: LOREM },
+  {
+    name: "Mish Lenhart",
+    role: "Program Director, BOLD Women's Leadership Network",
+    src: "/images/bold/mish.jpeg",
+    rotate: -1.5,
+    accent: "#C4D4A8",
+    note: "Mish Lenhart has been so loving, kind, and supportive throughout my time in BOLD. I am truly grateful for her decision to bring me into the program. It has meant more to me than I can put into words.",
+  },
 ];
 
 /* ── ACKNOWLEDGEMENT PERSON: photo + note beside it ─────── */
@@ -225,7 +304,7 @@ function ThanksPerson({ name, role, src, rotate, accent, note }: {
         <p style={{
           fontFamily: "var(--font-inter), system-ui, sans-serif",
           fontSize: "0.88rem", lineHeight: 1.75,
-          color: "rgba(26,26,42,0.72)",
+          color: TEXT_BODY,
         }}>
           {note}
         </p>
@@ -293,20 +372,20 @@ export default function BoldPage() {
             <p style={{
               fontFamily: "var(--font-cormorant), Georgia, serif",
               fontSize: "clamp(1.2rem, 2vw, 1.65rem)", lineHeight: 1.8,
-              color: "rgba(26,26,42,0.88)",
+              color: TEXT_BODY,
             }}>
-              Being part of the Bold Women&apos;s Leadership Network has been a transformative experience
+              Being part of the BOLD Women&apos;s Leadership Network has been a transformative experience
               in my academic and personal journey. With aspirations in biology, neuroscience, and
               nutrition, I sought out this program to grow as a leader, gain confidence in my voice,
               and surround myself with a community of women who inspire and challenge me. This
               portfolio captures the moments, lessons, and relationships that have guided my growth
-              this semester.
+              through my involvement in the program.
             </p>
           </div>
         </FadeUp>
       </section>
 
-      {/* ── 3a. YEAR 2 REFLECTION (same layout as Year 1) ── */}
+      {/* ── 3a. YEAR 2 REFLECTION — text & photos alternate sides ── */}
       <section style={{
         padding: "5rem 2rem 2rem", background: "#F7F3FA",
         position: "relative", overflow: "hidden",
@@ -322,167 +401,89 @@ export default function BoldPage() {
             }}>
               Year 2 Reflection
             </p>
+            <h2 style={{
+              fontFamily: "var(--font-cormorant), Georgia, serif",
+              fontSize: "clamp(1.7rem, 3vw, 2.6rem)", fontWeight: 300,
+              color: "#1A1A2A", lineHeight: 1.05,
+              letterSpacing: "-0.02em", marginBottom: "2.5rem",
+            }}>
+              A busy last semester,<br />and learning to stay grounded.
+            </h2>
           </FadeUp>
-          <div className="reflection-grid" style={{
-            display: "grid", gridTemplateColumns: "1.5fr 1fr",
-            gap: "3rem", alignItems: "start", marginTop: "0.5rem",
-          }}>
-            {/* LEFT — text */}
-            <FadeUp>
-              <h2 style={{
-                fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "clamp(1.7rem, 3vw, 2.6rem)", fontWeight: 300,
-                color: "#1A1A2A", lineHeight: 1.05,
-                letterSpacing: "-0.02em", marginBottom: "1.6rem",
-              }}>
-                A busy last semester,<br />and learning to stay grounded.
-              </h2>
-              <p style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
-              }}>
-                This semester was full — job applications, a new role on campus, and figuring out
-                what comes after graduation. BOLD became the steady part of my week, the place where
-                I could slow down, learn something useful, and come back to myself.
-              </p>
-              <h3 style={{
-                fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
-                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
-              }}>
-                Friday sessions
-              </h3>
-              <p style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
-              }}>
-                Two sessions stood out to me. Earlier in the semester, the Career Center walked us
-                through interview tips. I was applying for jobs at the same time, so I got to use
-                what I learned almost right away, and I went into my interviews feeling a lot more
-                confident.
-              </p>
-              <p style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
-              }}>
-                Marsha Dawson and Rebecca Coogan Carroll&apos;s session on protecting your peace
-                while pursuing your goals came at just the right time. In my last semester, I was
-                overthinking a lot and trying to juggle everything at once. It helped me step back,
-                figure out what actually mattered, and prioritize without losing my peace.
-              </p>
-              <h3 style={{
-                fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
-                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
-              }}>
-                BOLD Retreat
-              </h3>
-              <p style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
-              }}>
-                What stayed with me from the retreat was hearing about women working in fields that
-                aren&apos;t traditionally seen as theirs, and how much they have contributed. It
-                reminded me that leadership often means showing up in spaces where you don&apos;t
-                see many people like you, and doing the work anyway.
-              </p>
-              <h3 style={{
-                fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
-                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
-              }}>
-                On campus
-              </h3>
-              <p style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
-              }}>
-                This semester I joined a lab as a Learning Assistant. Supporting other students
-                through their lab work has been a different kind of leadership for me, one that is
-                less about having the answers and more about helping someone else find them.
-              </p>
-              <h3 style={{
-                fontFamily: "var(--font-cormorant), Georgia, serif",
-                fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
-                color: "#A87EC8", margin: "1.6rem 0 0.5rem",
-              }}>
-                Career development
-              </h3>
-              <p style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
-              }}>
-                Looking back, it wasn&apos;t one single moment. All of the Friday meetings together
-                built my confidence in myself and, honestly, helped me keep my sanity during a very
-                busy semester.
-              </p>
-              <a
-                href={RESUME_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontFamily: "var(--font-cormorant), Georgia, serif",
-                  fontStyle: "italic", fontSize: "1.2rem",
-                  color: "#A87EC8", textDecoration: "underline",
-                  textUnderlineOffset: "4px",
-                }}
-              >
-                View my resume →
-              </a>
-            </FadeUp>
 
-            {/* RIGHT — photos (edit YEAR2_PHOTOS at the top) */}
-            <FadeUp delay={0.1}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
-                {YEAR2_PHOTOS.map((p, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-5%" }}
-                    transition={{
-                      duration: 0.7,
-                      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-                      delay: (i % 3) * 0.08,
-                    }}
-                    style={{
-                      transform: `rotate(${p.rotate}deg) translateX(${i % 2 === 0 ? 4 : -4}px)`,
+          {/* Rows (edit YEAR2_BLOCKS in the EASY EDIT ZONE at the top) */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
+            {YEAR2_BLOCKS.map((b, i) => (
+              <FadeUp key={i}>
+                <div
+                  className="year2-row"
+                  style={{
+                    display: "flex",
+                    flexDirection: i % 2 === 0 ? "row" : "row-reverse", // even → text left, odd → text right
+                    alignItems: "center",
+                    gap: "3rem",
+                  }}
+                >
+                  {/* TEXT */}
+                  <div style={{ flex: 1.3 }}>
+                    {b.heading && (
+                      <h3 style={{
+                        fontFamily: "var(--font-cormorant), Georgia, serif",
+                        fontSize: "1.3rem", fontWeight: 400, fontStyle: "italic",
+                        color: "#A87EC8", marginBottom: "0.5rem",
+                      }}>
+                        {b.heading}
+                      </h3>
+                    )}
+                    {b.text.map((para, j) => (
+                      <p key={j} style={{
+                        fontFamily: "var(--font-inter), system-ui, sans-serif",
+                        fontSize: "0.93rem", lineHeight: 1.82,
+                        color: TEXT_BODY,
+                        marginBottom: j < b.text.length - 1 ? "1.2rem" : 0,
+                      }}>
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+
+                  {/* PHOTO (skipped if src is "") */}
+                  {b.src && (
+                    <div style={{
+                      flex: 1,
+                      width: "100%",
+                      transform: `rotate(${b.rotate}deg)`,
                       borderRadius: 10,
                       overflow: "hidden",
-                      flexShrink: 0,
-                    }}
-                  >
-                    {p.src ? (
+                    }}>
                       <img
-                        src={p.src}
-                        alt={`Year 2 photo ${i + 1}`}
-                        style={{ display: "block", width: "100%", height: 240, objectFit: "cover", objectPosition: "center 30%", borderRadius: 10 }}
+                        src={b.src}
+                        alt={b.heading || `Year 2 photo ${i + 1}`}
+                        style={{ display: "block", width: "100%", height: 260, objectFit: "cover", objectPosition: "center 30%", borderRadius: 10 }}
                       />
-                    ) : (
-                      <div style={{
-                        height: 160,
-                        border: "1px dashed rgba(26,26,42,0.15)",
-                        borderRadius: 10,
-                        background: "rgba(196,184,216,0.08)",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                      }}>
-                        <span style={{
-                          fontFamily: "var(--font-inter), system-ui, sans-serif",
-                          fontSize: "0.9rem", color: "rgba(26,26,42,0.18)",
-                        }}>+</span>
-                      </div>
-                    )}
-                  </motion.div>
-                ))}
-              </div>
-            </FadeUp>
+                    </div>
+                  )}
+                </div>
+              </FadeUp>
+            ))}
           </div>
+
+          <FadeUp>
+            <a
+              href={RESUME_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-block", marginTop: "2rem",
+                fontFamily: "var(--font-cormorant), Georgia, serif",
+                fontStyle: "italic", fontSize: "1.2rem",
+                color: "#A87EC8", textDecoration: "underline",
+                textUnderlineOffset: "4px",
+              }}
+            >
+              View my resume →
+            </a>
+          </FadeUp>
         </div>
       </section>
 
@@ -520,13 +521,13 @@ export default function BoldPage() {
               <p style={{
                 fontFamily: "var(--font-inter), system-ui, sans-serif",
                 fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)", marginBottom: "1.2rem",
+                color: TEXT_BODY, marginBottom: "1.2rem",
               }}>
-                The Friday workshops reshaped how I think about leadership. Weekly workshops focused on
-                learning to pitch with purpose, navigate difficult conversations, and lead with
-                intention gave me language for things I had felt but couldn&apos;t articulate.
-                Each session pushed me to be more deliberate — about how I show up,
-                how I communicate, and what kind of leader I want to become.
+                The Friday workshops reshaped how I think about leadership. Learning to pitch with
+                purpose, navigate difficult conversations, and lead with intention gave me language
+                for things I had felt but couldn&apos;t articulate. Each session pushed me to be more
+                deliberate about how I show up, how I communicate, and what kind of leader I want
+                to become.
               </p>
               <div style={{ borderLeft: "3px solid #C4B8D8", paddingLeft: "1.1rem", margin: "1.4rem 0" }}>
                 <p style={{
@@ -534,14 +535,14 @@ export default function BoldPage() {
                   fontSize: "clamp(1.1rem, 1.8vw, 1.35rem)",
                   fontStyle: "italic", lineHeight: 1.65, color: "#A87EC8",
                 }}>
-                  &quot;you don&apos;t need all the answers right now — just focus on
+                  &quot;You don&apos;t need all the answers right now — just focus on
                   doing your best where you are.&quot;
                 </p>
               </div>
               <p style={{
                 fontFamily: "var(--font-inter), system-ui, sans-serif",
                 fontSize: "0.93rem", lineHeight: 1.82,
-                color: "rgba(26,26,42,0.72)",
+                color: TEXT_BODY,
               }}>
                 This year, I put those lessons into practice by stepping into new roles as a researcher,
                 collaborator, and scholar. Each experience challenged me in different ways and pushed me
@@ -552,8 +553,8 @@ export default function BoldPage() {
             {/* RIGHT — photos
                 ═══════════════════════════════════════════════
                 ADD PHOTOS: add a new { rotate, src } line below.
-                  src    – path under /public e.g. "/images/bold/event.jpg"
-                  rotate – tilt in degrees e.g. -1.5, 1.2, 0
+                src    – path under /public  e.g. "/images/bold/event.jpg"
+                rotate – tilt in degrees      e.g. -1.5, 1.2, 0
                 Leave src as "" to keep a dashed placeholder.
                 ═══════════════════════════════════════════════ */}
             <FadeUp delay={0.1}>
@@ -561,9 +562,9 @@ export default function BoldPage() {
                 {(
                   [
                     { rotate: -1.5, src: "/images/bold/bold-cohort2027.jpeg" },
-                    { rotate:  1.2, src: "/images/bold/nin.jpg" },
+                    { rotate: 1.2, src: "/images/bold/nin.jpg" },
                     /* ← add more lines here, e.g.:
-                    { rotate:  1.0, src: "/images/bold/photo3.jpg" },
+                    { rotate: 1.0, src: "/images/bold/photo3.jpg" },
                     { rotate: -1.2, src: "/images/bold/photo4.jpg" },
                     */
                   ] as { rotate: number; src: string }[]
@@ -647,7 +648,7 @@ export default function BoldPage() {
             <p style={{
               fontFamily: "var(--font-inter), system-ui, sans-serif",
               fontSize: "0.6rem", letterSpacing: "0.28em",
-              textTransform: "uppercase", color: "rgba(26,26,42,0.4)",
+              textTransform: "uppercase", color: TEXT_SOFT,
               marginBottom: "1.6rem",
             }}>
               Mentor &amp; Sponsor
@@ -675,7 +676,7 @@ export default function BoldPage() {
             <p style={{
               fontFamily: "var(--font-inter), system-ui, sans-serif",
               fontSize: "0.6rem", letterSpacing: "0.28em",
-              textTransform: "uppercase", color: "rgba(26,26,42,0.4)",
+              textTransform: "uppercase", color: TEXT_SOFT,
               marginBottom: "1.6rem",
             }}>
               Also very thankful to
@@ -719,17 +720,61 @@ export default function BoldPage() {
             <p style={{
               fontFamily: "var(--font-cormorant), Georgia, serif",
               fontSize: "clamp(1.1rem, 1.8vw, 1.5rem)", fontWeight: 300,
-              color: "rgba(26,26,42,0.55)", fontStyle: "italic",
+              color: TEXT_SOFT, fontStyle: "italic",
               marginBottom: "3rem",
             }}>
               &amp; everybody involved in the program!
             </p>
+
+            {/* QR code (edit QR_CODE in the EASY EDIT ZONE at the top) */}
+            <div style={{
+              display: "flex", flexDirection: "column", alignItems: "center",
+              marginBottom: "3rem",
+            }}>
+              <div style={{
+                width: 140, height: 140,
+                background: "#fff", borderRadius: 12,
+                padding: 10,
+                boxShadow: "0 4px 18px rgba(0,0,0,0.08)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+              }}>
+                {QR_CODE.src ? (
+                  <img
+                    src={QR_CODE.src}
+                    alt="QR code"
+                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                  />
+                ) : (
+                  <div style={{
+                    width: "100%", height: "100%",
+                    border: "1px dashed rgba(26,26,42,0.25)",
+                    borderRadius: 8,
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                  }}>
+                    <span style={{
+                      fontFamily: "var(--font-inter), system-ui, sans-serif",
+                      fontSize: "0.7rem", color: TEXT_SOFT,
+                    }}>QR code</span>
+                  </div>
+                )}
+              </div>
+              {QR_CODE.caption && (
+                <p style={{
+                  fontFamily: "var(--font-inter), system-ui, sans-serif",
+                  fontSize: "0.7rem", letterSpacing: "0.08em",
+                  color: TEXT_SOFT, marginTop: "0.8rem",
+                }}>
+                  {QR_CODE.caption}
+                </p>
+              )}
+            </div>
+
             <p style={{
               fontFamily: "var(--font-inter), system-ui, sans-serif",
               fontSize: "0.56rem", letterSpacing: "0.38em",
-              textTransform: "uppercase", color: "rgba(26,26,42,0.28)",
+              textTransform: "uppercase", color: TEXT_SOFT,
             }}>
-              Aashika Shah · BOLD Leadership Scholar · Year 1
+              Aashika Shah · BOLD Leadership Scholar · Year 2
             </p>
           </FadeUp>
         </div>
@@ -740,6 +785,10 @@ export default function BoldPage() {
           .reflection-grid,
           .year2-grid {
             grid-template-columns: 1fr !important;
+          }
+          .year2-row {
+            flex-direction: column !important;
+            gap: 1.5rem !important;
           }
           .thanks-person {
             flex-direction: column !important;
